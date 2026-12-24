@@ -1,26 +1,55 @@
-# Internship Practice Repository
+Student Management API:-
 
-## Full Name
-Prajjwal Naykawadi
+Project Description:-
+Student Management API is a Spring Boot REST API project used to manage student information and user authentication.
 
-## Domain Name
-Java Full Stack Development
+Technologies Used:-
+- Java
+- Spring Boot
+- Spring Security
+- JWT Authentication
+- SQL Server
+- Maven
+- Postman
+- IntelliJ IDEA
 
-## Skill Set
--Java
--Spring Boot
--REST APIs
--MySQL
--PostgreSQL
--MongoDB
--Git & GitHub
--Linux
--C & C++
--Python
--Data Structures & Algorithms
--Object-Oriented Programming (OOP)
+Features:-
+1. User Registration
+2. User Login
+3. JWT Authentication
+4. Role-Based Access Control (ADMIN and STUDENT)
+5. Add Student
+6. View Student Details
+7. Update Student
+8. Delete Student
+9. Activity Logs
 
-## Career Goal
-To establish myself as a competent Software Engineer by applying my knowledge of Java,
-Full Stack Development, and Software Engineering principles, while continuously learning 
-emerging technologies and delivering value-driven solutions in a professional environment.
+API Endpoints:-
+Method| Endpoint| Description
+POST| /auth/register| Register User
+POST| /auth/login| User Login
+POST| /students| Add Student
+GET| /students| View Students
+PUT| /students/{id}| Update Student
+DELETE| /students/{id}| Delete Student
+GET| /activity-logs| View Activity Logs
+
+Security:-
+- Passwords are encrypted using BCrypt.
+- JWT is used for authentication.
+- ADMIN has permission to add, update and delete students.
+- STUDENT cannot add, update or delete students.
+- Activity Logs are accessible only to ADMIN.
+
+Database:-
+SQL Server is used to store user and student information.
+
+Server Port:-
+8082
+
+Testing:-
+All REST API endpoints are tested using Postman.
+Postman collection is included with this project.
+
+Conclusion:-
+This project provides a secure and simple way to manage student information using Spring Boot REST APIs.
