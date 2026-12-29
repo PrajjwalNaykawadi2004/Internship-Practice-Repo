@@ -1,0 +1,462 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+}
+
+/* ===========================
+   BACKGROUND
+=========================== */
+
+.background{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+}
+
+.c1{
+    width:420px;
+    height:420px;
+    left:-180px;
+    bottom:-180px;
+}
+
+.c2{
+    width:280px;
+    height:280px;
+    right:-80px;
+    top:-60px;
+}
+
+.c3{
+    width:170px;
+    height:170px;
+    right:220px;
+    bottom:90px;
+}
+
+.wave{
+    position:absolute;
+    bottom:-120px;
+    width:130%;
+    height:260px;
+    background:white;
+    opacity:.08;
+    border-radius:50%;
+}
+
+.dots{
+    position:absolute;
+    width:140px;
+    height:140px;
+    background-image:radial-gradient(rgba(255,255,255,.7) 2px,transparent 2px);
+    background-size:18px 18px;
+}
+
+.dots1{
+    left:70px;
+    top:80px;
+}
+
+.dots2{
+    right:70px;
+    bottom:80px;
+}
+
+/* ===========================
+   LOGIN CARD
+=========================== */
+
+.login-card{
+
+    position:relative;
+
+    width:470px;
+
+    background:rgba(255,255,255,.96);
+
+    border-radius:26px;
+
+    padding:45px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:0 20px 60px rgba(0,0,0,.18);
+
+    overflow:hidden;
+
+    transition:.4s;
+
+}
+
+.login-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.logo{
+
+    width:90px;
+
+    height:90px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+
+    color:white;
+
+    font-size:42px;
+
+}
+
+.logo::before{
+
+    content:"🎓";
+
+}
+
+.login-card h2{
+
+    text-align:center;
+
+    color:#2563eb;
+
+    margin-top:18px;
+
+    font-size:34px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-top:8px;
+
+    margin-bottom:30px;
+
+}
+
+/* ===========================
+   FORM
+=========================== */
+
+label{
+    display:block;
+    margin:18px 0 8px;
+    font-weight:600;
+    color:#333;
+}
+
+.input-box{
+    display:flex;
+    align-items:center;
+    border:1px solid #ddd;
+    border-radius:14px;
+    padding:14px 16px;
+    background:#fff;
+    transition:.3s;
+}
+
+.input-box:hover,
+.input-box:focus-within{
+    border-color:#2563eb;
+    box-shadow:0 0 15px rgba(37,99,235,.18);
+}
+
+.input-box i{
+    color:#777;
+    font-size:17px;
+}
+
+.input-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    padding-left:12px;
+    font-size:15px;
+}
+
+#eye{
+    cursor:pointer;
+}
+
+/* Forgot Password */
+
+.forgot{
+    text-align:right;
+    margin:12px 0 22px;
+}
+
+.forgot a{
+    text-decoration:none;
+    color:#2563eb;
+    font-size:14px;
+}
+
+.forgot a:hover{
+    text-decoration:underline;
+}
+
+/* Buttons */
+
+button{
+    width:100%;
+    height:52px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#2563eb,#60a5fa);
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(37,99,235,.30);
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.divider{
+    margin:28px 0;
+    position:relative;
+    text-align:center;
+    color:#777;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    width:35%;
+    height:1px;
+    background:#ddd;
+}
+
+.divider::before{
+    left:0;
+}
+
+.divider::after{
+    right:0;
+}
+
+.admin{
+    background:#fff;
+    color:#2563eb;
+    border:2px solid #2563eb;
+    box-shadow:none;
+}
+
+.admin:hover{
+    background:#2563eb;
+    color:#fff;
+}
+
+/* Floating Icons */
+
+.floating-icon{
+    position:absolute;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(37,99,235,.08);
+    color:#2563eb;
+    font-size:28px;
+}
+
+.floating-icon i{
+    opacity:.15;
+}
+
+.cap{
+    top:-18px;
+    right:-18px;
+}
+
+.book{
+    left:-18px;
+    top:180px;
+}
+
+.pen{
+    right:-18px;
+    bottom:180px;
+}
+
+.school{
+    left:-18px;
+    bottom:-18px;
+}
+
+.logo,
+form,
+.footer{
+    position:relative;
+    z-index:2;
+}
+
+/* Footer */
+
+.footer{
+    margin-top:25px;
+    text-align:center;
+    color:#888;
+    font-size:13px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.login-card{
+    width:90%;
+    padding:30px;
+}
+
+.login-card h2{
+    font-size:28px;
+}
+
+.c1,
+.c2,
+.c3,
+.wave,
+.dots{
+    display:none;
+}
+
+}
+
+/* ===========================
+   STUDENT REGISTRATION PAGE
+=========================== */
+
+.student-page{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    overflow:auto;
+    background:linear-gradient(135deg,#2563eb,#60a5fa);
+}
+
+.student-page .container{
+    width:600px;
+    max-width:95%;
+    background:rgba(255,255,255,.97);
+    padding:35px 40px;
+    border-radius:26px;
+    box-shadow:0 20px 60px rgba(0,0,0,.20);
+}
+
+.student-page h2{
+    text-align:center;
+    color:#2563eb;
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.student-page form{
+    display:flex;
+    flex-direction:column;
+}
+
+.student-page label{
+    display:block;
+    margin:12px 0 7px;
+    color:#333;
+    font-weight:600;
+}
+
+.student-page input,
+.student-page textarea{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+    background:#fff;
+    transition:.3s;
+}
+
+.student-page input:focus,
+.student-page textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 12px rgba(37,99,235,.15);
+}
+
+.student-page button{
+    margin-top:22px;
+    width:100%;
+    height:52px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#2563eb,#60a5fa);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.student-page button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(37,99,235,.30);
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    color:#dc2626;
+}
