@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet" href="UserDashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Student Portal</span>
+    </div>
+
+    <ul>
+
+        <li class="active">
+            <a href="UserDashboard.html">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="Profile.html">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-id-card"></i>
+                My Details
+            </a>
+        </li>
+
+        <li>
+            <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h2>User Dashboard</h2>
+            <p>Welcome back to your student portal</p>
+        </div>
+
+        <div class="user-box">
+
+            <div class="user-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div>
+                <span>Welcome</span>
+                <strong id="topUsername">User</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome-card">
+
+        <div>
+            <h1>Welcome, <span id="welcomeUsername">User</span> 👋</h1>
+
+            <p>
+                Manage your profile and view your student information
+                from one place.
+            </p>
+        </div>
+
+        <i class="fa-solid fa-graduation-cap welcome-icon"></i>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon profile-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div>
+                <span>My Profile</span>
+                <h3 id="cardUsername">-</h3>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon department-icon">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+
+            <div>
+                <span>Department</span>
+                <h3 id="cardDepartment">-</h3>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon course-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+
+            <div>
+                <span>Course</span>
+                <h3 id="cardCourse">-</h3>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon age-icon">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+
+            <div>
+                <span>Age</span>
+                <h3 id="cardAge">-</h3>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMATION + STATUS -->
+
+    <div class="content-grid">
+
+        <!-- MY INFORMATION -->
+
+        <div class="information-box">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>My Information</h2>
+                    <p>Your registered account details</p>
+                </div>
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <span>Username</span>
+                    <strong id="username">-</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Email</span>
+                    <strong id="email">-</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Contact</span>
+                    <strong id="contact">-</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Department</span>
+                    <strong id="department">-</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Course</span>
+                    <strong id="course">-</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Age</span>
+                    <strong id="age">-</strong>
+                </div>
+
+                <div class="info-item address-item">
+                    <span>Address</span>
+                    <strong id="address">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT STATUS -->
+
+        <div class="status-box">
+
+            <div class="status-header">
+                <h2>Account Status</h2>
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div class="status-circle">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 id="accountStatus">Active</h3>
+
+            <p>
+                Your account is active and ready to use.
+            </p>
+
+            <button onclick="window.location.href='UserProfile.html'">
+                <i class="fa-solid fa-user-pen"></i>
+                Manage Profile
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="quick-section">
+
+        <div class="section-title">
+
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Frequently used options</p>
+            </div>
+
+        </div>
+
+
+        <div class="quick-actions">
+
+            <div class="action-card"
+                 onclick="window.location.href='Profile.html'">
+
+                <i class="fa-solid fa-user-pen"></i>
+
+                <div>
+                    <h3>Edit Profile</h3>
+                    <p>Update your personal information</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right arrow"></i>
+
+            </div>
+
+
+            <div class="action-card"
+                 onclick="window.location.href='Profile.html'">
+
+                <i class="fa-solid fa-camera"></i>
+
+                <div>
+                    <h3>Profile Photo</h3>
+                    <p>Update your profile picture</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right arrow"></i>
+
+            </div>
+
+
+            <div class="action-card"
+                 onclick="window.location.href='Profile.html'">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <div>
+                    <h3>Change Password</h3>
+                    <p>Keep your account secure</p>
+                </div>
+
+                <i class="fa-solid fa-chevron-right arrow"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="UserDashboard.js"></script>
+
+</body>
+</html>

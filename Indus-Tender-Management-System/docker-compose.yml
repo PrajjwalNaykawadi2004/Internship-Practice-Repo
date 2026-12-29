@@ -1,0 +1,64 @@
+services:
+
+  indus-tender-api:
+    build: .
+    container_name: indus-tender-api
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://indus-mysql-db:3306/indus_tender
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=Asia/Kolkata"
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      SPRING_DATA_REDIS_HOST: indus-redis-cache
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD}
+      AES_SECRET_KEY: ${AES_SECRET_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+    depends_on:
+      indus-mysql-db:
+        condition: service_healthy
+      indus-redis-cache:
+        condition: service_healthy
+    networks:
+      - indus-network
+
+  indus-mysql-db:
+    image: mysql:8.0
+    container_name: indus-mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: indus_tender
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - indus-network
+
+  indus-redis-cache:
+    image: redis:7-alpine
+    container_name: indus-redis-cache
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    healthcheck:
+      test: [ "CMD", "redis-cli", "-a", "$$REDIS_PASSWORD", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - indus-network
+
+volumes:
+  mysql_data:
+
+networks:
+  indus-network:
+    driver: bridge
