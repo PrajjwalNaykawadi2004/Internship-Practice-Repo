@@ -1,4 +1,4 @@
-﻿	package com.student.StudentManagementAPI.service;
+	package com.student.StudentManagementAPI.service;
 
 import com.student.StudentManagementAPI.entity.User;
 import com.student.StudentManagementAPI.repository.UserRepository;
