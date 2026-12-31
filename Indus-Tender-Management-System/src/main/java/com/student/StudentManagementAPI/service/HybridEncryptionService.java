@@ -10,6 +10,11 @@ import java.nio.charset.StandardCharsets;
 import java.security.PublicKey;
 import java.security.SecureRandom;
 import java.util.Base64;
+import java.security.PrivateKey;
+import javax.crypto.spec.SecretKeySpec;
+import javax.crypto.spec.OAEPParameterSpec;
+import java.security.spec.MGF1ParameterSpec;
+import javax.crypto.spec.PSource;
 
 @Service
 public class HybridEncryptionService {
@@ -53,13 +58,81 @@ public class HybridEncryptionService {
 
         Cipher rsaCipher = Cipher.getInstance(
                 "RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
-        rsaCipher.init(Cipher.ENCRYPT_MODE, committeePublicKey);
+
+        OAEPParameterSpec oaepParams = new OAEPParameterSpec(
+                "SHA-256",
+                "MGF1",
+                MGF1ParameterSpec.SHA256,
+                PSource.PSpecified.DEFAULT
+        );
+
+        rsaCipher.init(
+                Cipher.ENCRYPT_MODE,
+                committeePublicKey,
+                oaepParams
+        );
 
         byte[] wrappedKey = rsaCipher.doFinal(aesKey.getEncoded());
 
         return new EncryptedBid(
                 Base64.getEncoder().encodeToString(combined),
                 Base64.getEncoder().encodeToString(wrappedKey));
+    }
+
+    public String decryptBid(
+            String encryptedAmount,
+            String wrappedAesKey,
+            PrivateKey committeePrivateKey) throws Exception {
+
+        if (committeePrivateKey == null) {
+            throw new IllegalArgumentException(
+                    "Committee private key is required");
+        }
+
+        byte[] encryptedData =
+                Base64.getDecoder().decode(encryptedAmount);
+
+        byte[] wrappedKey =
+                Base64.getDecoder().decode(wrappedAesKey);
+
+        Cipher rsaCipher = Cipher.getInstance(
+                "RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
+
+        OAEPParameterSpec oaepParams = new OAEPParameterSpec(
+                "SHA-256",
+                "MGF1",
+                MGF1ParameterSpec.SHA256,
+                PSource.PSpecified.DEFAULT
+        );
+
+        rsaCipher.init(
+                Cipher.DECRYPT_MODE,
+                committeePrivateKey,
+                oaepParams
+        );
+
+        byte[] aesKeyBytes = rsaCipher.doFinal(wrappedKey);
+
+        SecretKey aesKey = new SecretKeySpec(aesKeyBytes, "AES");
+
+        // Step 2: Extract IV
+        byte[] iv = java.util.Arrays.copyOfRange(
+                encryptedData, 0, GCM_IV_LENGTH);
+
+        byte[] cipherText = java.util.Arrays.copyOfRange(
+                encryptedData, GCM_IV_LENGTH, encryptedData.length);
+
+        // Step 3: Decrypt using AES-GCM
+        Cipher aesCipher = Cipher.getInstance("AES/GCM/NoPadding");
+
+        aesCipher.init(
+                Cipher.DECRYPT_MODE,
+                aesKey,
+                new GCMParameterSpec(GCM_TAG_LENGTH, iv));
+
+        byte[] decrypted = aesCipher.doFinal(cipherText);
+
+        return new String(decrypted, StandardCharsets.UTF_8);
     }
 
     public static class EncryptedBid {

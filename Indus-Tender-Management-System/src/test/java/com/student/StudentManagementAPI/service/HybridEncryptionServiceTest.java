@@ -12,6 +12,9 @@ import java.util.Arrays;
 import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.*;
+import javax.crypto.spec.OAEPParameterSpec;
+import java.security.spec.MGF1ParameterSpec;
+import javax.crypto.spec.PSource;
 
 class HybridEncryptionServiceTest {
 
@@ -76,7 +79,19 @@ class HybridEncryptionServiceTest {
     private byte[] unwrapKey(String wrappedKey, KeyPair keyPair) throws Exception {
         Cipher rsaCipher = Cipher.getInstance(
                 "RSA/ECB/OAEPWithSHA-256AndMGF1Padding");
-        rsaCipher.init(Cipher.DECRYPT_MODE, keyPair.getPrivate());
+
+        OAEPParameterSpec oaepParams = new OAEPParameterSpec(
+                "SHA-256",
+                "MGF1",
+                MGF1ParameterSpec.SHA256,
+                PSource.PSpecified.DEFAULT
+        );
+
+        rsaCipher.init(
+                Cipher.DECRYPT_MODE,
+                keyPair.getPrivate(),
+                oaepParams
+        );
 
         return rsaCipher.doFinal(
                 Base64.getDecoder().decode(wrappedKey));
