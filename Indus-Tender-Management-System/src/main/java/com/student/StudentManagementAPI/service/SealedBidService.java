@@ -13,9 +13,7 @@ import com.student.StudentManagementAPI.repository.TenderRepository;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
-import org.springframework.beans.factory.annotation.Qualifier;
-import java.security.PublicKey;
-import java.security.PrivateKey;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,47 +23,48 @@ public class SealedBidService {
 
     private final SealedBidRepository sealedBidRepository;
     private final AesEncryptionService aesEncryptionService;
-    private final HybridEncryptionService hybridEncryptionService;
     private final StringRedisTemplate redisTemplate;
     private final TenderRepository tenderRepository;
-    private final PublicKey committeePublicKey;
-    private final PrivateKey committeePrivateKey;
 
     public SealedBidService(
             SealedBidRepository sealedBidRepository,
             AesEncryptionService aesEncryptionService,
-            HybridEncryptionService hybridEncryptionService,
             StringRedisTemplate redisTemplate,
-            TenderRepository tenderRepository,
-            @Qualifier("committeePublicKey") PublicKey committeePublicKey,
-            @Qualifier("committeePrivateKey") PrivateKey committeePrivateKey) {
+            TenderRepository tenderRepository) {
 
         this.sealedBidRepository = sealedBidRepository;
         this.aesEncryptionService = aesEncryptionService;
-        this.hybridEncryptionService = hybridEncryptionService;
         this.redisTemplate = redisTemplate;
         this.tenderRepository = tenderRepository;
-        this.committeePublicKey = committeePublicKey;
-        this.committeePrivateKey = committeePrivateKey;
     }
 
+    @Transactional
     public SealedBid submitBid(SealedBid bid, String amount) throws Exception {
 
         Long vendorId = bid.getVendor().getVendorId();
         Long tenderId = bid.getTender().getTenderId();
 
-        // Step 0: Validate tender status and closing time
-        if (bid.getTender().getStatus() == null
-                || !bid.getTender().getStatus().equalsIgnoreCase("OPEN")
-                || bid.getTender().getClosingTime() == null
-                || !LocalDateTime.now().isBefore(
-                bid.getTender().getClosingTime())) {
+        // Step 0: Lock tender and validate deadline
+        Tender tender = tenderRepository.findByIdForUpdate(tenderId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Tender not found"
+                ));
+
+        LocalDateTime serverTime = LocalDateTime.now();
+
+        if (tender.getStatus() == null
+                || !tender.getStatus().equalsIgnoreCase("OPEN")
+                || tender.getClosingTime() == null
+                || !serverTime.isBefore(tender.getClosingTime())) {
 
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Tender is closed. Bid submission is not allowed."
+                    HttpStatus.LOCKED,
+                    "Tender deadline has passed. Bid submission is locked."
             );
         }
+
+        bid.setTender(tender);
 
         // Step 1: Check duplicate bid first
         boolean alreadySubmitted =
@@ -97,16 +96,9 @@ public class SealedBidService {
             redisTemplate.expire(redisKey, 15, TimeUnit.MINUTES);
         }
 
-        // Step 3: Hybrid Encryption
-        HybridEncryptionService.EncryptedBid encryptedBid =
-                hybridEncryptionService.encryptBid(
-                        amount, committeePublicKey);
-
+        // Step 3: Encrypt bid amount
         bid.setEncryptedBidAmount(
-                encryptedBid.getEncryptedAmount());
-
-        bid.setWrappedAesKey(
-                encryptedBid.getWrappedAesKey());
+                aesEncryptionService.encrypt(amount));
 
         bid.setSubmissionTime(LocalDateTime.now());
 
@@ -145,24 +137,9 @@ public class SealedBidService {
                 new java.util.HashMap<>();
 
         for (SealedBid bid : bids) {
-
-            String decryptedAmount;
-
-            if (bid.getWrappedAesKey() != null
-                    && !bid.getWrappedAesKey().isBlank()) {
-
-                decryptedAmount = hybridEncryptionService.decryptBid(
-                        bid.getEncryptedBidAmount(),
-                        bid.getWrappedAesKey(),
-                        committeePrivateKey
-                );
-
-            } else {
-
-                decryptedAmount = aesEncryptionService.decrypt(
-                        bid.getEncryptedBidAmount()
-                );
-            }
+            String decryptedAmount =
+                    aesEncryptionService.decrypt(
+                            bid.getEncryptedBidAmount());
 
             amounts.put(
                     bid.getBidId(),

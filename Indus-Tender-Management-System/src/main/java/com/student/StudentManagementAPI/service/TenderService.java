@@ -5,6 +5,7 @@ import com.student.StudentManagementAPI.repository.TenderRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -26,14 +27,19 @@ public class TenderService {
         return tenderRepository.findAll();
     }
 
+    @Transactional
     public Tender closeTender(Long tenderId) {
 
-        Tender tender = tenderRepository.findById(tenderId)
+        Tender tender = tenderRepository.findByIdForUpdate(tenderId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Tender not found"));
+                        HttpStatus.NOT_FOUND,
+                        "Tender not found"));
+
+        LocalDateTime serverTime = LocalDateTime.now();
 
         if (tender.getClosingTime() == null
-                || LocalDateTime.now().isBefore(tender.getClosingTime())) {
+                || serverTime.isBefore(tender.getClosingTime())) {
+
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Tender cannot be closed before closing time");

@@ -40,10 +40,3 @@ build/
 *backup*
 application-properties-backup.txt
 indus_tender_backup.sql
-
-# RSA encryption keys and private key material
-*.pem
-*.key
-
-# Runtime logs
-*.log

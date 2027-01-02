@@ -310,7 +310,7 @@ public class AuthService
 
     public String forgotPassword(ForgotPasswordRequest request)
     {
-        User user = userRepository.findByEmail(request.getEmail());
+        User user = userRepository.findByEmail(request.getEmail().trim());
 
         if(user == null)
         {

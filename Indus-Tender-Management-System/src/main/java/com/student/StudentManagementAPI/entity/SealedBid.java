@@ -29,9 +29,6 @@ public class SealedBid {
     @Column(nullable = false, length = 2000)
     private String encryptedBidAmount;
 
-    @Column(length = 1024)
-    private String wrappedAesKey;
-
     private LocalDateTime submissionTime;
 
     public Long getBidId() {
@@ -64,14 +61,6 @@ public class SealedBid {
 
     public void setEncryptedBidAmount(String encryptedBidAmount) {
         this.encryptedBidAmount = encryptedBidAmount;
-    }
-
-    public String getWrappedAesKey() {
-        return wrappedAesKey;
-    }
-
-    public void setWrappedAesKey(String wrappedAesKey) {
-        this.wrappedAesKey = wrappedAesKey;
     }
 
     public LocalDateTime getSubmissionTime() {
