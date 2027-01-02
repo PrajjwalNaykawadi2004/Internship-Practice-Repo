@@ -13,6 +13,7 @@ import com.student.StudentManagementAPI.repository.TenderRepository;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Comparator;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -37,23 +38,33 @@ public class SealedBidService {
         this.tenderRepository = tenderRepository;
     }
 
+    @Transactional
     public SealedBid submitBid(SealedBid bid, String amount) throws Exception {
 
         Long vendorId = bid.getVendor().getVendorId();
         Long tenderId = bid.getTender().getTenderId();
 
-        // Step 0: Validate tender status and closing time
-        if (bid.getTender().getStatus() == null
-                || !bid.getTender().getStatus().equalsIgnoreCase("OPEN")
-                || bid.getTender().getClosingTime() == null
-                || !LocalDateTime.now().isBefore(
-                bid.getTender().getClosingTime())) {
+        // Step 0: Lock tender and validate deadline
+        Tender tender = tenderRepository.findByIdForUpdate(tenderId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Tender not found"
+                ));
+
+        LocalDateTime serverTime = LocalDateTime.now();
+
+        if (tender.getStatus() == null
+                || !tender.getStatus().equalsIgnoreCase("OPEN")
+                || tender.getClosingTime() == null
+                || !serverTime.isBefore(tender.getClosingTime())) {
 
             throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Tender is closed. Bid submission is not allowed."
+                    HttpStatus.LOCKED,
+                    "Tender deadline has passed. Bid submission is locked."
             );
         }
+
+        bid.setTender(tender);
 
         // Step 1: Check duplicate bid first
         boolean alreadySubmitted =

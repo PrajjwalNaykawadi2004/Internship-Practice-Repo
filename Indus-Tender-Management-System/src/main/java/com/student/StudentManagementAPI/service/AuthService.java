@@ -1,4 +1,4 @@
-﻿	package com.student.StudentManagementAPI.service;
+	package com.student.StudentManagementAPI.service;
 
 import com.student.StudentManagementAPI.entity.User;
 import com.student.StudentManagementAPI.repository.UserRepository;
@@ -310,7 +310,7 @@ public class AuthService
 
     public String forgotPassword(ForgotPasswordRequest request)
     {
-        User user = userRepository.findByEmail(request.getEmail());
+        User user = userRepository.findByEmail(request.getEmail().trim());
 
         if(user == null)
         {

@@ -60,6 +60,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/bids/**")
                         .hasRole("PROCUREMENT_OFFICER")
 
+                        .requestMatchers(HttpMethod.POST, "/api/emd-payments/**")
+                        .hasRole("VENDOR")
+
                         .anyRequest().permitAll()
                 )
                 .authenticationProvider(authenticationProvider)

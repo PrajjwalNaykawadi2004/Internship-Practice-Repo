@@ -27,6 +27,24 @@ public class UserService {
         return userRepository.findByIsDeleted("false");
     }
 
+    public String updateAdminEmail(String newEmail) {
+
+        User admin = userRepository.findById(2L).orElse(null);
+
+        if (admin == null || admin.getRole() == null ||
+                !"ADMIN".equalsIgnoreCase(admin.getRole().getRoleName())) {
+            return "Admin Not Found";
+        }
+
+        if (userRepository.findByEmail(newEmail) != null) {
+            return "Email Already Exists";
+        }
+
+        admin.setEmail(newEmail);
+        userRepository.save(admin);
+        return "Admin Email Updated Successfully";
+    }
+
 
     // ================= UPDATE USER =================
 
